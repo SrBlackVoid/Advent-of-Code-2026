@@ -50,6 +50,10 @@ function Day3Problem1 {
 		Write-Debug "Index List for row $rowNum`: $indexList"
 
 		if ($indexList) {
+			<# 
+			Overall idea is you only need the top two corner points to determine the bottom two to make a square,
+			based on the length derived from those two points.
+			#>
 			$topRightChecklist = $indexList.GetRange(1, $indexList.Count - 1)
 			Write-Debug "Check list for row $rowNum`: $topRightCheckList"
 
