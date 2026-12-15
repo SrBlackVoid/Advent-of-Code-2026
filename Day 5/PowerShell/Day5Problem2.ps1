@@ -99,10 +99,8 @@
 
 		return $result
 	}
-
 }
 
-# Pretty slow. Runtime ~ 5 minutes
 function Day5Problem2 {
 	[CmdletBinding()]
 	param(
@@ -122,35 +120,22 @@ function Day5Problem2 {
 	$microwave = [Microwave]::new($inputData)
 	$numOfButtons = $microwave.ButtonMap.Count
 
-	#NOTE: Remove the 3-sequence limit, but add conditional stop when pressing a button doesn't change the value at all
+	$valuesToCheck = [System.Collections.Generic.Stack[int]]::new()
+	$valuesToCheck.Push(0)
+	$null = $resultList.Add(0)
 
-	$sequenceChecks = { #Implementing DFS
-		param([int]$CurrentValue = 0)
+	while ($valuesToCheck.Count -gt 0) {
+		$currentValue = $valuesToCheck.Pop()
 
 		foreach ($button in 0..($numOfButtons - 1)) {
-			# Don't like this completely bc it forces two checks of the memory hashtable every time
-			# Once here, and once during PressButton method
-			if ($microwave.FunctionMemory.ContainsKey($microwave.GetMemoryKey($CurrentValue,$button))) {
-				Write-Debug "Already ran this combo, moving to next button in sequence"
-				continue
-			}
-
 			$buttonPressResult = $microwave.PressButton($CurrentValue,$button)
-			if (
-				$buttonPressResult -eq $CurrentValue -or
-				$resultList.Contains($buttonPressResult)
-			) {
-				Write-Debug "Either no change in value or already hit this value, continuing with next button in sequence"
-				continue
-			} else {
+
+			if ($resultList.Add($buttonPressResult)) {
 				$script:answer += $buttonPressResult
-				$null = $resultList.Add($buttonPressResult)
-				& $sequenceChecks $buttonPressResult
+				$valuesToCheck.Push($buttonPressResult)
 			}
 		}
 	}
-
-	& $sequenceChecks
 
 	return $script:answer
 }
