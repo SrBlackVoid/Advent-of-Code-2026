@@ -33,6 +33,7 @@ function Get-InstructionLength {
 			$finalSequence = -join ($sequence | ForEach-Object {
 				if ($_ -eq [char]0) { '?' } else { $_ }
 			})
+			Write-Information -MessageData $finalSequence
 			Write-Debug "Target instruction sequence: $finalSequence"
 			return $length
 		}

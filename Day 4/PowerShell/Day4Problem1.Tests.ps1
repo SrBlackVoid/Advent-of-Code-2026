@@ -5,10 +5,10 @@ BeforeDiscovery {
 		"ovyvo"
 		"bvbg"
 		"b"
-		"?"
+		"*"
 	)
 	$demoAnswers = @(3,2,5,4,1,1)
-	$demoLines = Get-Content -Path "$PSScriptRoot\..\demo inputs.txt"
+	$demoLines = Get-Content -Path "$PSScriptRoot\..\Problem1 demo inputs.txt"
 	$script:demoParams = foreach ($i in 0..5) {
 		@{
 			InputData = $demoLines[$i]
@@ -35,7 +35,7 @@ Describe "Get-InstructionSequence" {
 Describe "Day4Problem1" {
 	Context "Demo Input Testing" {
 		It "Gets the correct answer with the demo inputs" {
-			$inputPath = "$PSScriptRoot\..\demo inputs.txt"
+			$inputPath = "$PSScriptRoot\..\Problem1 demo inputs.txt"
 
 			$result = Day4Problem1 -InputPath $inputPath
 
